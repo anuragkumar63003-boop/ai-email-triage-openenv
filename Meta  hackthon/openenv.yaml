@@ -1,0 +1,141 @@
+name: email-triage-env
+author: Anurag Kumar
+description: >
+  An AI-powered email triage environment where agents classify emails
+  as spam, important, or normal, and generate context-aware replies.
+  Follows the OpenEnv specification for standardized agent evaluation.
+
+tags:
+  - openenv
+  - email
+  - triage
+  - classification
+  - nlp
+
+version: "1.0.0"
+
+# ── Environment ─────────────────────────────────────────────────────────
+
+environment:
+  class: env.email_env.EmailEnv
+  methods:
+    - reset
+    - step
+    - state
+
+# ── Observation Schema ──────────────────────────────────────────────────
+
+observation:
+  type: object
+  properties:
+    id:
+      type: string
+      description: Unique email identifier
+    sender:
+      type: string
+      description: Sender email address
+    subject:
+      type: string
+      description: Email subject line
+    body:
+      type: string
+      description: Email body content
+    timestamp:
+      type: string
+      format: iso8601
+      description: Email timestamp
+    metadata:
+      type: object
+      description: Additional metadata (priority, etc.)
+
+# ── Action Schema ───────────────────────────────────────────────────────
+
+action:
+  type: object
+  properties:
+    classify:
+      type: object
+      description: Classification action (for easy/medium tasks)
+      properties:
+        label:
+          type: string
+          enum: ["spam", "not_spam", "important", "normal"]
+    reply:
+      type: object
+      description: Reply action (for hard task)
+      properties:
+        reply_text:
+          type: string
+
+# ── Reward Schema ───────────────────────────────────────────────────────
+
+reward:
+  type: object
+  properties:
+    score:
+      type: number
+      minimum: -1.0
+      maximum: 1.0
+      description: Step reward value
+    feedback:
+      type: string
+      description: Human-readable feedback
+
+# ── Tasks ───────────────────────────────────────────────────────────────
+
+tasks:
+  - name: Spam Detection (Binary)
+    difficulty: easy
+    description: >
+      Classify each email as 'spam' or 'not_spam'.
+      Binary classification with exact-match grading.
+    action_type: classify
+    labels: ["spam", "not_spam"]
+    grading: exact_match
+    score_range: [0.0, 1.0]
+
+  - name: Email Categorization (Multi-class)
+    difficulty: medium
+    description: >
+      Classify each email as 'spam', 'important', or 'normal'.
+      Full match = 1.0, partial credit (correct spam/not-spam distinction) = 0.5.
+    action_type: classify
+    labels: ["spam", "important", "normal"]
+    grading: exact_match_with_partial
+    score_range: [0.0, 1.0]
+
+  - name: Reply Generation
+    difficulty: hard
+    description: >
+      Generate a short, context-aware reply to each email.
+      Graded on length, keyword overlap, politeness, and relevance.
+    action_type: reply
+    grading: heuristic_rubric
+    score_range: [0.0, 1.0]
+
+# ── Reward Function ────────────────────────────────────────────────────
+
+reward_function:
+  correct: 1.0
+  incorrect: -0.5
+  invalid: -0.25
+  repeated: -0.25
+  description: >
+    Continuous reward feedback. Correct actions receive +1.0,
+    incorrect actions receive -0.5, and invalid or repeated
+    actions are penalized with -0.25.
+
+# ── Baseline ───────────────────────────────────────────────────────────
+
+baseline:
+  script: baseline/run_baseline.py
+  api: huggingface
+  env_var: HF_TOKEN
+  model: HuggingFaceH4/zephyr-7b-beta
+
+# ── Deployment ──────────────────────────────────────────────────────────
+
+deployment:
+  dockerfile: Dockerfile
+  port: 8000
+  platform: huggingface-spaces

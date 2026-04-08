@@ -1,0 +1,182 @@
+[
+  {
+    "id": "email_001",
+    "sender": "nigerian.prince@gmail.com",
+    "subject": "YOU WON $5,000,000!!!",
+    "body": "Congratulations! You have been selected to receive $5,000,000. Please send your bank details immediately to claim your prize. This is a limited time offer!",
+    "category": "spam",
+    "timestamp": "2026-04-08T13:26:33.576Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_002",
+    "sender": "ceo@mycompany.com",
+    "subject": "Q2 Strategy Meeting - Urgent",
+    "body": "Hi team, we need to finalize the Q2 strategy by Friday. Please review the attached deck and come prepared with your regional projections. This is our highest priority for the week.",
+    "category": "important",
+    "timestamp": "2026-04-01T09:15:00Z",
+    "priority": "high",
+    "expected_reply": "Thank you for the heads up. I will review the deck and prepare my regional projections before Friday's meeting."
+  },
+  {
+    "id": "email_003",
+    "sender": "newsletter@techdigest.io",
+    "subject": "Weekly Tech Roundup - April 1",
+    "body": "Here are this week's top stories in tech: AI breakthroughs, new smartphone launches, and the latest in cloud computing. Click to read more.",
+    "category": "normal",
+    "timestamp": "2026-04-01T10:00:00Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_004",
+    "sender": "pills.discount@spamcenter.net",
+    "subject": "Buy cheap medicine now!!!",
+    "body": "Get 90% OFF on all medications! No prescription needed! Buy now before the offer expires. Click here: http://totallylegit-pills.com",
+    "category": "spam",
+    "timestamp": "2026-04-01T11:20:00Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_005",
+    "sender": "hr@mycompany.com",
+    "subject": "Action Required: Benefits Enrollment Deadline",
+    "body": "This is a reminder that the benefits enrollment period closes on April 15th. Please log into the HR portal and complete your selections. Failure to enroll will result in default coverage only.",
+    "category": "important",
+    "timestamp": "2026-04-02T08:00:00Z",
+    "priority": "high",
+    "expected_reply": "Thank you for the reminder. I will complete my benefits enrollment before the April 15th deadline."
+  },
+  {
+    "id": "email_006",
+    "sender": "alice.johnson@gmail.com",
+    "subject": "Lunch tomorrow?",
+    "body": "Hey! Want to grab lunch tomorrow at that new Italian place on Main Street? I heard their pasta is amazing. Let me know if you're free around noon.",
+    "category": "normal",
+    "timestamp": "2026-04-02T12:30:00Z",
+    "priority": "medium",
+    "expected_reply": "Sounds great! I'd love to try the new Italian place. Noon works for me. See you there!"
+  },
+  {
+    "id": "email_007",
+    "sender": "security@bankofamerica-alerts.com",
+    "subject": "URGENT: Your account has been compromised!",
+    "body": "We detected unauthorized activity on your account. Click the link below to verify your identity immediately or your account will be suspended: http://bankofamerica-secure-login.com/verify",
+    "category": "spam",
+    "timestamp": "2026-04-02T14:45:00Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_008",
+    "sender": "manager@mycompany.com",
+    "subject": "Performance Review Scheduled",
+    "body": "Hi, your annual performance review has been scheduled for next Wednesday at 2 PM. Please prepare a self-assessment document and bring it to the meeting. Let me know if the time works for you.",
+    "category": "important",
+    "timestamp": "2026-04-03T09:00:00Z",
+    "priority": "high",
+    "expected_reply": "Thank you for scheduling the review. Wednesday at 2 PM works for me. I will prepare my self-assessment document beforehand."
+  },
+  {
+    "id": "email_009",
+    "sender": "updates@github.com",
+    "subject": "New release: Project v2.5.0",
+    "body": "A new release has been published for a repository you're watching. Version 2.5.0 includes bug fixes, performance improvements, and new API endpoints. Check the changelog for details.",
+    "category": "normal",
+    "timestamp": "2026-04-03T10:30:00Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_010",
+    "sender": "winner@lottery-intl.com",
+    "subject": "Claim your lottery prize NOW",
+    "body": "Your email was randomly selected in our international lottery draw. You have won EUR 2,500,000. To claim, send your full name, address, and phone number to our claims department.",
+    "category": "spam",
+    "timestamp": "2026-04-03T15:00:00Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_011",
+    "sender": "client@bigcorp.com",
+    "subject": "Contract Renewal Discussion",
+    "body": "Hi, our current contract expires at the end of this month. I'd like to schedule a call to discuss renewal terms and any adjustments to the scope of work. Please share your availability for this week.",
+    "category": "important",
+    "timestamp": "2026-04-04T08:30:00Z",
+    "priority": "high",
+    "expected_reply": "Thank you for reaching out about the contract renewal. I'm available Thursday or Friday afternoon for a call. Looking forward to discussing the terms."
+  },
+  {
+    "id": "email_012",
+    "sender": "noreply@medium.com",
+    "subject": "Daily Digest: Top stories for you",
+    "body": "Based on your reading history, here are today's recommended articles: 'The Future of Remote Work', 'Building Scalable APIs', and 'Machine Learning in Production'. Happy reading!",
+    "category": "normal",
+    "timestamp": "2026-04-04T07:00:00Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_013",
+    "sender": "crypto.trader@scammail.org",
+    "subject": "Make $10,000/day with crypto!",
+    "body": "Discover the secret trading algorithm that professional traders don't want you to know! Start making $10,000 per day with just a $100 investment. Sign up now at http://crypto-instant-wealth.com",
+    "category": "spam",
+    "timestamp": "2026-04-04T16:00:00Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_014",
+    "sender": "team.lead@mycompany.com",
+    "subject": "Sprint Planning - Please update your tasks",
+    "body": "Team, please update your Jira tickets before tomorrow's sprint planning session at 10 AM. Make sure all completed tasks are marked as done and any blockers are flagged. Thanks!",
+    "category": "important",
+    "timestamp": "2026-04-05T14:00:00Z",
+    "priority": "high",
+    "expected_reply": "Will do! I'll update all my Jira tickets this afternoon and flag any blockers before tomorrow's sprint planning."
+  },
+  {
+    "id": "email_015",
+    "sender": "support@streaming-service.com",
+    "subject": "Your monthly subscription receipt",
+    "body": "Thank you for your continued subscription. Your payment of $14.99 has been processed for the month of April 2026. If you have any questions, contact our support team.",
+    "category": "normal",
+    "timestamp": "2026-04-05T09:00:00Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_016",
+    "sender": "freegift@promos-unlimited.com",
+    "subject": "You've been selected for a FREE iPhone!",
+    "body": "Congratulations! You've been specially selected to receive a FREE iPhone 16 Pro! Just complete a short survey and pay $1.99 shipping. Hurry, only 3 left! Click here now!",
+    "category": "spam",
+    "timestamp": "2026-04-06T11:00:00Z",
+    "priority": "low",
+    "expected_reply": ""
+  },
+  {
+    "id": "email_017",
+    "sender": "ops@mycompany.com",
+    "subject": "Server Outage Alert - Production Down",
+    "body": "ALERT: Production server cluster-3 is experiencing downtime since 3:15 AM. The DevOps team is investigating. All hands on deck. Please join the incident Slack channel immediately.",
+    "category": "important",
+    "timestamp": "2026-04-06T03:20:00Z",
+    "priority": "high",
+    "expected_reply": "Acknowledged. Joining the incident channel now. Let me know how I can assist with the investigation."
+  },
+  {
+    "id": "email_018",
+    "sender": "john.doe@alumni.edu",
+    "subject": "Reunion event next month",
+    "body": "Hey! The class of 2016 reunion is happening May 10th at the campus quad. There will be food, drinks, and a live band. RSVP by April 20th. Hope to see you there!",
+    "category": "normal",
+    "timestamp": "2026-04-06T17:00:00Z",
+    "priority": "medium",
+    "expected_reply": "Thanks for the invite! Sounds like a great time. I'll RSVP before the deadline. Looking forward to catching up!"
+  }
+]

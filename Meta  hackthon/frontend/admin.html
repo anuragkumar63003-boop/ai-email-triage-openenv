@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin panel for the Email Triage Environment - Manage datasets, logs, and tasks">
+  <title>Admin Panel – Email Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__logo">
+      <div class="header__icon">⚙️</div>
+      <span class="header__title">Admin Panel</span>
+    </div>
+    <nav class="header__nav">
+      <a href="/">Triage</a>
+      <a href="/admin.html" class="active">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Admin Tabs -->
+    <section class="task-selector" style="margin-bottom: 24px;">
+      <button class="task-btn active" onclick="switchTab('emails', this)" id="tabEmails">
+        📧 Email Dataset
+      </button>
+      <button class="task-btn" onclick="switchTab('logs', this)" id="tabLogs">
+        📊 Performance Logs
+      </button>
+      <button class="task-btn" onclick="switchTab('tasks', this)" id="tabTasks">
+        🎯 Task Config
+      </button>
+    </section>
+
+    <!-- Tab: Emails -->
+    <section id="panelEmails">
+      <div class="card">
+        <div class="card__title" style="justify-content: space-between;">
+          <span>📧 Email Dataset</span>
+          <button class="btn btn--primary" onclick="openAddModal()">+ Add Email</button>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="emailsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Sender</th>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="emailsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Logs -->
+    <section id="panelLogs" style="display: none;">
+      <div class="card">
+        <div class="card__title">📊 Agent Performance Logs</div>
+        <div id="logsContent">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">No logs available yet. Complete an episode to generate logs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Tasks -->
+    <section id="panelTasks" style="display: none;">
+      <div class="grid-3" id="tasksGrid"></div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center;padding:20px;color:#6a6a80;font-size:0.85rem;border-top:1px solid rgba(108,99,255,0.2);">
+    Created by <strong style="background:linear-gradient(135deg,#6c63ff,#00d2ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Anurag Kumar</strong>
+  </footer>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal-overlay" id="emailModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modalTitle">Add Email</h3>
+        <button class="modal__close" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="emailForm" onsubmit="handleEmailSubmit(event)">
+        <input type="hidden" id="formEmailId" value="">
+        <div class="form-group">
+          <label>Sender</label>
+          <input class="form-input" id="formSender" type="email" required placeholder="sender@example.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input class="form-input" id="formSubject" required placeholder="Email subject line">
+        </div>
+        <div class="form-group">
+          <label>Body</label>
+          <textarea class="form-textarea" id="formBody" required placeholder="Email body content"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select class="form-select" id="formCategory" required>
+            <option value="spam">Spam</option>
+            <option value="important">Important</option>
+            <option value="normal">Normal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select class="form-select" id="formPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Expected Reply (for Hard task)</label>
+          <textarea class="form-textarea" id="formExpectedReply" placeholder="Optional: expected reply for grading"></textarea>
+        </div>
+        <div class="btn-group" style="justify-content: flex-end; margin-top: 16px;">
+          <button type="button" class="btn btn--ghost" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
